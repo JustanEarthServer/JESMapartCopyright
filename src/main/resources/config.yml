@@ -1,0 +1,142 @@
+# goes through vault so whatever jeseconomy is set to, we just show it as gold
+currency-symbol: "g"
+
+# same prices as earthmc for now, change = switching type on a map you already own
+costs:
+  add: 3
+  change: 1
+  per-collaborator: 2
+
+max-collaborators: 10
+confirm-timeout-seconds: 30
+# locking makes a new map id so unlocked maps would lose their copyright
+require-locked: true
+
+# changing this is fine, old lines still get cleaned up
+lore: "<gray><!italic>© <owner>"
+
+types:
+  private: "Private"
+  credit: "Credit"
+  collaborators: "Collaborators"
+
+messages:
+  prefix: "<aqua>JES <dark_gray>» "
+  reload-failed: "<red>data.yml is broken, check console. Nothing will be saved until it's fixed."
+  bad-id: "<red>That's not a map id."
+  not-invited: "<yellow><player></yellow><red> isn't invited to or collaborating on map #<id>."
+  names-ignored: "<red><type> copyrights don't take player names, did you mean <yellow>collaborators</yellow>?"
+  transfer-usage: "<red>Usage: <yellow>/copyright transfer <player>"
+  transferred: "<green>Map #<id> now belongs to <yellow><player></yellow>."
+  transfer-received: "<yellow><owner></yellow><green> gave you the copyright of map #<id>."
+  no-console: "<red>Only players can do that."
+  no-permission: "<red>You don't have permission to do that."
+  hold-map: "<red>You need to hold a filled map in your main hand."
+  not-copyrighted: "<red>This map isn't copyrighted."
+  not-locked: "<red>Lock the map in a cartography table first."
+  already-copyrighted: "<red>This map is already copyrighted by <yellow><owner></yellow>."
+  not-owner: "<red>Only the copyright owner can do that."
+  unknown-type: "<red>Unknown type <yellow><type></yellow>. Use private, credit or collaborators."
+  need-collaborators: "<red>List at least one collaborator: <yellow>/copyright <sub> collaborators <players...>"
+  unknown-player: "<red>Player <yellow><player></yellow> has never joined."
+  self-collaborator: "<red>You can't add yourself as a collaborator."
+  too-many-collaborators: "<red>You can have at most <yellow><max></yellow> collaborators."
+  same-type: "<red>Nothing would change."
+  not-enough-money: "<red>You need <yellow><cost></yellow> but only have <yellow><balance></yellow>."
+  payment-failed: "<red>Payment failed: <error>"
+  confirm: "<blue>This will cost <yellow><cost></yellow>. <green><click:run_command:/copyright confirm><hover:show_text:'Click to confirm'>[Confirm]</hover></click></green> <red><click:run_command:/copyright cancel><hover:show_text:'Click to cancel'>[Cancel]</hover></click></red>"
+  nothing-pending: "<red>You have nothing to confirm."
+  expired: "<red>That request expired, run the command again."
+  map-changed: "<red>You're no longer holding the same map."
+  cancelled: "<blue>Cancelled."
+  added: "<green>Map #<id> is now copyrighted as <yellow><type></yellow>."
+  changed: "<green>Map #<id> copyright changed to <yellow><type></yellow>."
+  removed: "<green>Copyright removed from map #<id>."
+  invited: "<blue>Invited <yellow><players></yellow> as collaborators."
+  invite-received: "<yellow><owner></yellow><blue> invited you to collaborate on map #<id>. <green><click:run_command:'/copyright invite accept <id>'><hover:show_text:'Accept'>[Accept]</hover></click></green> <red><click:run_command:'/copyright invite reject <id>'><hover:show_text:'Reject'>[Reject]</hover></click></red>"
+  no-invites: "<red>You have no pending invites."
+  invite-not-found: "<red>You have no invite for map #<id>."
+  pick-invite: "<red>You have several invites, pick one with <yellow>/copyright invite <action> <id></yellow>."
+  invite-accepted: "<green>You're now a collaborator on map #<id>."
+  invite-accepted-owner: "<yellow><player></yellow><green> accepted your invite for map #<id>."
+  invite-rejected: "<blue>Rejected the invite for map #<id>."
+  invite-rejected-owner: "<yellow><player></yellow><red> rejected your invite for map #<id>."
+  invite-revoked: "<blue>Revoked <yellow><player></yellow>'s invite for map #<id>."
+  invites-received-header: "<aqua>Invites you received:"
+  invites-received-line: "<gray> - <blue>Map #<id> from <yellow><owner></yellow> <green><click:run_command:'/copyright invite accept <id>'>[Accept]</click></green> <red><click:run_command:'/copyright invite reject <id>'>[Reject]</click></red>"
+  invites-sent-header: "<aqua>Pending invites for map #<id>:"
+  invites-sent-line: "<gray> - <yellow><player></yellow> <red><click:run_command:'/copyright invite revoke <id> <player>'><hover:show_text:'Revoke'>[Revoke]</hover></click></red>"
+  invites-sent-none: "<gray>No pending invites for map #<id>."
+  license-usage: "<red>Usage: <yellow>/copyright license <player>"
+  license-credit: "<red>Credit maps can already be copied by anyone."
+  license-self: "<red>You can always copy your own maps."
+  license-given: "<green>Gave <yellow><player></yellow> a license to copy map #<id>."
+  license-taken: "<blue>Took <yellow><player></yellow>'s license for map #<id>."
+  license-received: "<yellow><owner></yellow><green> gave you a license to copy map #<id>."
+  copy-blocked: "<red>This map is copyrighted by <yellow><owner></yellow>, you can't copy it. Think it's stolen? Make a ticket."
+  modify-blocked: "<red>Copyrighted maps can't be zoomed or locked. Lock maps before copyrighting them."
+  reloaded: "<green>Reloaded."
+  info:
+    - "<aqua>Map #<id>"
+    - "<blue>Owner: <yellow><owner>"
+    - "<blue>Type: <yellow><type>"
+    - "<blue>Collaborators: <yellow><collaborators>"
+    - "<blue>Pending invites: <yellow><invited>"
+    - "<blue>Licensed: <yellow><licensed>"
+    - "<blue>Copyrighted: <yellow><date>"
+  usage:
+    - "<aqua>Mapart Copyright"
+    - "<blue>/copyright add \\<type> [players] <gray>- copyright the map you're holding"
+    - "<blue>/copyright change \\<type> [players] <gray>- change its type or collaborators"
+    - "<blue>/copyright remove <gray>- remove your copyright"
+    - "<blue>/copyright info <gray>- who owns the map you're holding"
+    - "<blue>/copyright license \\<player> <gray>- let someone copy your map"
+    - "<blue>/copyright invite \\<accept|reject|manage> <gray>- collaborator invites"
+    - "<blue>/copyright transfer \\<player> <gray>- give your copyright to someone else"
+    - "<blue>/copyright confirm | cancel <gray>- confirm or cancel a payment"
+    - "<blue>/copyright help [command] <gray>- more help"
+  help:
+    add:
+      - "<aqua>- Add Help"
+      - "<blue>Costs <add-cost>"
+      - "<blue>Usage: /copyright add \\<type> [args]"
+      - "<blue>Types:"
+      - "<blue>  - <aqua>Private:</aqua> Only the copyright owner can make copies"
+      - "<blue>  - <aqua>Credit:</aqua> Anyone can make copies. Simply gives credit to the owner, and prevents copyrighting."
+      - "<blue>  - <aqua>Collaborators:</aqua> Gives credit to collaborators, and allows them to make copies along with the owner"
+      - "<blue>Costs <collaborator-cost> per collaborator"
+    remove:
+      - "<aqua>- Remove Help"
+      - "<blue>Usage: /copyright remove"
+      - "<blue>Removes the copyright from the map you're holding. No refunds."
+    change:
+      - "<aqua>- Change Help"
+      - "<blue>Costs <change-cost>"
+      - "<blue>Usage: /copyright change \\<type> [args]"
+      - "<blue>Changes the type or collaborators of a map you own. New collaborators cost <collaborator-cost> each."
+    license:
+      - "<aqua>- License Help"
+      - "<blue>Usage: /copyright license \\<player>"
+      - "<blue>Lets a player copy your map without being a collaborator. Run it again to take the license back."
+    invite:
+      - "<aqua>- Invite Help"
+      - "<blue>Usage: /copyright invite \\<accept|reject> [map id]"
+      - "<blue>Usage: /copyright invite manage"
+      - "<blue>Usage: /copyright invite revoke \\<map id> \\<player>"
+      - "<blue>Collaborators have to accept their invite before they can make copies. Revoke also kicks collaborators."
+    transfer:
+      - "<aqua>- Transfer Help"
+      - "<blue>Usage: /copyright transfer \\<player>"
+      - "<blue>Gives the copyright of the map you're holding to someone else. Free."
+    info:
+      - "<aqua>- Info Help"
+      - "<blue>Usage: /copyright info"
+      - "<blue>Shows the copyright of the map you're holding."
+    confirm:
+      - "<aqua>- Confirm Help"
+      - "<blue>Usage: /copyright confirm"
+      - "<blue>Pays for and applies your last add or change."
+    cancel:
+      - "<aqua>- Cancel Help"
+      - "<blue>Usage: /copyright cancel"
+      - "<blue>Cancels your last add or change."

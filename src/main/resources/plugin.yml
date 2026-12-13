@@ -1,0 +1,25 @@
+name: JESMapartCopyright
+description: $description
+version: '${version}'
+
+main: dev.ciel.JESMapartCopyright.JESMapartCopyright
+api-version: '26.2'
+softdepend: [Vault]
+
+authors: [ Ciel ]
+website: https://jes.earth/
+
+commands:
+  copyright:
+    description: Copyright your map art
+    usage: /copyright help
+    permission: mapartcopyright.use
+    aliases: [cr]
+
+permissions:
+  mapartcopyright.use:
+    description: Use /copyright
+    default: true
+  mapartcopyright.admin:
+    description: Copy any map, remove any copyright and reload
+    default: op
